@@ -10,8 +10,8 @@ crates/e2m2e-levelset 派生自 Ian M. Mitchell 的 Toolbox of Level Set Methods
 e2m2e_hjb._integrators 扩展静态链接该 crate，wheel 含其编译输出，因此 wheel 的
 再分发同样受该非商业条款约束。
 
-本仓库自 e2m2e 迁入（e2m2e 的 ADR 0088）。e2m2e 在迁出之前的版本（5.13.0 及
-更早）随 wheel 分发该 crate，那些版本按其发布时的许可声明授权。
+本仓库自 e2m2e 迁入（e2m2e 的 ADR 0088）。e2m2e 在 5.8.2 至 5.13.0 版本随 wheel
+分发该 crate，那些版本按其发布时的许可声明授权。
 
 ================================================================================
 
