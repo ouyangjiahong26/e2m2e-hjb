@@ -1,0 +1,87 @@
+[build-system]
+requires = ["maturin>=1.8"]
+build-backend = "maturin"
+
+[project]
+name = "e2m2e-hjb"
+version = "0.1.0"
+description = "HJB 与水平集研究工具集：结构网格上的 Hamilton-Jacobi-Bellman 求解、值函数查询与研究脚本"
+readme = "README.md"
+requires-python = ">=3.10"
+# 仓库整体按 Apache-2.0 授权。crates/e2m2e-levelset 派生自 ToolboxLS，按 ACM
+# 非商业许可授权，范围见 LICENSE 与 NOTICE（ADR 0001）。
+license = "Apache-2.0"
+# 第三项是 e2m2e-levelset（ToolboxLS 派生，ACM 非商业许可）的原始条款：wheel
+# 含该 crate 的编译输出，NOTICE 要求随附一份。
+license-files = ["LICENSE", "NOTICE", "crates/e2m2e-levelset/LICENSE-ToolboxLS"]
+authors = [
+    {name = "ouyangjiahong", email = "ouyangjiahong22@nudt.edu.cn"},
+]
+keywords = [
+    "astrodynamics",
+    "orbital mechanics",
+    "HJB",
+    "level set",
+    "reachability",
+    "low thrust",
+    "earth-moon",
+    "cislunar",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# e2m2e 提供星历缓存开关、内核管理、常数与异常基类（Python 侧），Rust 侧的
+# e2m2e-forces 与 e2m2e-spice 经 Cargo.toml 的 git 依赖固定（ADR 0001）。
+dependencies = [
+    "e2m2e>=5.13",
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.urls]
+Repository = "https://github.com/ouyangjiahong26/e2m2e-hjb"
+Issues = "https://github.com/ouyangjiahong26/e2m2e-hjb/issues"
+
+[tool.maturin]
+manifest-path = "crates/e2m2e-hjb-bindings/Cargo.toml"
+module-name = "e2m2e_hjb._integrators"
+python-source = "src"
+# extension-module：pyo3 的 cdylib 链接语义（不链接 libpython，宿主解释器提供
+# 符号），仅 maturin 构建时启用。cargo test 不启用、pyo3 自动链接 libpython。
+# 构建前需 export CSPICE_DIR（见 Makefile / scripts/download_cspice.py）。
+features = ["extension-module"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "ruff>=0.1",
+    "maturin>=1.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# .cspice 为下载缓存，不入 lint 面。
+extend-exclude = [".cspice"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 让 tests/kernel_helpers.py 在 xdist worker 中可导入
+pythonpath = ["tests"]
+# 未声明的标记名直接报错，不再只告警后静默失效。
+strict_markers = true
+# 标记沿用 e2m2e 的功能类目命名，本仓库不设主标记守恒钩子。
+markers = [
+    "spice: 依赖 SPICE 内核的测试，内核缺失时跳过（正交于功能类）",
+    "theory: 数理/物理理论：解析对照、守恒律、闭式解",
+    "integrator: 求解器与绑定：格式、步长控制、求解绑定的接口约定",
+    "aux: 工具与辅助测试",
+]

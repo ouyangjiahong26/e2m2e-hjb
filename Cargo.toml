@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/e2m2e-levelset",
+    "crates/e2m2e-hjb-dynamics",
+    "crates/e2m2e-hjb-bindings",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# 本仓库整体按 Apache-2.0 授权。e2m2e-levelset 派生自 ToolboxLS，单独声明
+# license-file，见该 crate 的 Cargo.toml 与仓库 LICENSE。crates 不发布到
+# crates.io，publish = false 防止误发布。
+license = "Apache-2.0"
+publish = false
+homepage = "https://github.com/ouyangjiahong26/e2m2e-hjb"
+repository = "https://github.com/ouyangjiahong26/e2m2e-hjb"
+
+[workspace.dependencies]
+# extension-module 不在此处硬编码：该 feature 使 Linux 上所有构建目标
+# （含 cargo test 的测试二进制）跳过链接 libpython，cargo test 报
+# undefined symbol。由 e2m2e-hjb-bindings 的 "extension-module" feature
+# 按目标启用（pyproject [tool.maturin] features 显式传入，仅 cdylib 构建）。
+pyo3 = { version = "0.24", features = ["abi3-py310"] }
+# 水平集网格数据（e2m2e-levelset，任意维 n-d 数组是 ToolboxLS 移植的核心容器，
+# 无 BLAS 后端即可满足有限差分模板运算）。
+ndarray = "0.16"
+# e2m2e 主仓库的力模型与星历缓存 crate（ADR 0001）。它们不发布到 crates.io
+# （publish = false），按 git 提交号固定：提交号不会被重指。升级时改这两行的
+# rev 并重新生成 Cargo.lock，两条目的 rev 必须一致。e2m2e-forces 的默认 feature 由
+# 使用方按需开启：纯解析动力学关闭 spice，ephemeris 与绑定层显式开 spice。
+e2m2e-forces = { git = "https://github.com/ouyangjiahong26/e2m2e", rev = "0346adf805ae02115b6bc63d59b927b2554d9b2f", default-features = false }
+e2m2e-spice = { git = "https://github.com/ouyangjiahong26/e2m2e", rev = "0346adf805ae02115b6bc63d59b927b2554d9b2f" }
+# CSPICE 绑定来自本组织维护的 hard fork，rev 与 e2m2e 主仓库的 Cargo.toml 一致。
+cspice-rs = { git = "https://jihulab.com/cislunarspace/cspice-rs", rev = "cb743de9f1f82735dc3dae22c929b1e9b9f0efec" }

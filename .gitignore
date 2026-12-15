@@ -1,0 +1,61 @@
+# Rust 构建产物
+/target/
+
+# Python 字节码与缓存（无斜杠模式匹配所有层级）
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# 包构建与分发产物
+build/
+dist/
+*.egg-info/
+*.whl
+*.tar.gz
+
+# 虚拟环境与环境文件
+.env
+.venv
+env/
+venv/
+
+# 测试与缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# IDE、编辑器与操作系统文件
+.vscode/
+.idea/
+.cursor/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# 编译扩展
+*.so
+*.dylib
+*.dll
+*.pyd
+
+# 数据文件（研究脚本的中间产物）
+*.mat
+*.npy
+*.npz
+*.pkl
+*.pickle
+/scripts/research/output/
+
+# 本地 CSPICE 库与下载缓存（scripts/download_cspice.py 生成）
+/cspice/
+.cspice/
+# cspice 运行产生的 Fortran 临时输出
+fort.*
+
+# agent/工具会话产物（本地工作文件，不入库）
+.mimocode/
+.zcode/
+.pi/

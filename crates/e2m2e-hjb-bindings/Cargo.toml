@@ -1,0 +1,32 @@
+[package]
+name = "e2m2e-hjb-bindings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "PyO3 bindings for e2m2e-hjb (HJB structured-grid solving)"
+
+[lib]
+name = "e2m2e_hjb_bindings"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# 仅 cdylib（maturin）构建启用：pyo3 的 extension-module 使构建输出不链接
+# libpython（宿主解释器提供符号）。cargo test 不启用该 feature，pyo3 自动链接
+# libpython，测试二进制可独立运行。pyproject [tool.maturin] features 显式传入。
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { workspace = true }
+ndarray = { workspace = true }
+e2m2e-levelset = { path = "../e2m2e-levelset" }
+# ephemeris_planar 动力学无条件可用：绑定层的 e2m2e-hjb-dynamics 依赖声明上
+# 启用 ephemeris（同 e2m2e ADR 0076 对 integrators 的做法），它需要
+# e2m2e-forces 的 CompiledForce 与 e2m2e-spice 的 EphemCache，构建需 CSPICE_DIR。
+e2m2e-hjb-dynamics = { path = "../e2m2e-hjb-dynamics", features = ["ephemeris"] }
+e2m2e-forces = { workspace = true, features = ["spice"] }
+e2m2e-spice = { workspace = true }
+# unload_kernel 对称卸载 CSPICE 池，与 e2m2e 主仓库固定到同一提交（ADR 0057、0072）。
+cspice-rs = { workspace = true }

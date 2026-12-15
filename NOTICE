@@ -1,0 +1,41 @@
+NOTICE
+======
+
+除 crates/e2m2e-levelset 外，e2m2e-hjb 本体按仓库根目录 LICENSE 的 Apache License 2.0
+授权。本文件列出的第三方组件继续按其各自许可证授权，这些条款优先于 Apache
+License 2.0 适用于相应组件。分发任何二进制发行版时须随附本文件。
+
+CSPICE Toolkit
+--------------
+
+e2m2e-hjb 的二进制发行版（wheel）经 e2m2e-spice 静态链接了 CSPICE Toolkit。
+
+CSPICE Toolkit 由 NASA Jet Propulsion Laboratory (JPL) 的
+Navigation and Ancillary Information Facility (NAIF) 开发并提供。
+按照 NAIF 的再分发条款，SPICE Toolkit 库模块可以作为支持自建
+SPICE 工具的软件包的一部分随包发布。
+
+CSPICE Toolkit source: https://naif.jpl.nasa.gov/naif/toolkit.html
+
+e2m2e 力模型与星历缓存 crate
+-----------------------------
+
+crates/e2m2e-hjb-dynamics 与 crates/e2m2e-hjb-bindings 依赖 e2m2e 仓库的
+e2m2e-forces 与 e2m2e-spice（Apache License 2.0），按 git 提交号固定，见
+Cargo.toml 与 Cargo.lock。
+
+出处：https://github.com/ouyangjiahong26/e2m2e
+
+ToolboxLS 水平集内核
+--------------------
+
+crates/e2m2e-levelset 派生自 Ian M. Mitchell（UBC）的 Toolbox of Level Set
+Methods 1.1，原项目以 ACM 非商业许可发布，条款全文见该 crate 的
+LICENSE-ToolboxLS：
+
+Copyright (c) 2004-2006, Ian M. Mitchell
+All rights reserved.
+
+出处：https://www.cs.ubc.ca/~mitchell/ToolboxLS/
+学术与研究用途免费，再分发必须保留原始版权与许可条款，商业产品不被允许。
+二进制发行版包含该 crate 编译的代码，须随附 LICENSE-ToolboxLS 副本。
